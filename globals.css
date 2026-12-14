@@ -1,0 +1,80 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-sans: "IBM Plex Sans Arabic", "Inter Variable", system-ui, sans-serif;
+  --font-display: "Amiri", "Cormorant Garamond", serif;
+  /* light theme */
+  --background: 250 248 243;   /* ivory */
+  --surface: 255 255 255;
+  --elevated: 255 255 255;
+  --foreground: 12 23 40;      /* navy-900 */
+  --muted: 58 85 127;          /* navy-500 */
+  --subtle: 127 149 185;       /* navy-300 */
+  --line: 213 222 236;         /* navy-100 */
+  --accent: 154 112 35;        /* gold-600, readable on light */
+  color-scheme: light;
+}
+.dark {
+  --background: 5 7 12;        /* ink */
+  --surface: 10 17 30;
+  --elevated: 15 25 44;
+  --foreground: 240 236 226;
+  --muted: 174 189 214;
+  --subtle: 110 128 158;
+  --line: 32 45 70;
+  --accent: 220 188 98;        /* gold-300 */
+  color-scheme: dark;
+}
+html[lang="en"] {
+  --font-sans: "Inter Variable", "IBM Plex Sans Arabic", system-ui, sans-serif;
+  --font-display: "Cormorant Garamond", "Amiri", serif;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; -webkit-tap-highlight-color: transparent; }
+  body { @apply bg-background text-foreground font-sans antialiased transition-colors duration-500; }
+  ::selection { @apply bg-gold-300 text-navy-950; }
+  :focus-visible { @apply outline-none ring-2 ring-gold-400 ring-offset-2 ring-offset-background; }
+  h1, h2, h3 { @apply font-display; }
+  html[lang="ar"] h1, html[lang="ar"] h2 { line-height: 1.35; }
+  html[lang="en"] h1, html[lang="en"] h2 { letter-spacing: -0.01em; }
+}
+
+@layer components {
+  .btn { @apply relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-none px-7 py-3.5 text-sm font-semibold tracking-wide transition-all duration-500 ease-luxe disabled:pointer-events-none disabled:opacity-60; }
+  .btn-gold { @apply btn bg-gradient-to-l from-gold-400 via-gold-300 to-gold-500 text-navy-950 shadow-gold hover:-translate-y-0.5 hover:shadow-[0_18px_40px_-14px_rgba(185,141,44,.75)]; }
+  .btn-gold::after { content: ""; @apply pointer-events-none absolute inset-y-0 -start-full w-1/2 skew-x-[-20deg] bg-white/40 transition-all duration-700 ease-luxe; }
+  .btn-gold:hover::after { @apply start-[130%]; }
+  .btn-outline { @apply btn border border-gold-400/70 text-gold-200 hover:bg-gold-400 hover:text-navy-950; }
+  .btn-ghost { @apply btn border border-line text-foreground hover:border-gold-400 hover:text-accent; }
+  .btn-navy { @apply btn bg-navy-900 text-white hover:-translate-y-0.5 hover:bg-navy-800 dark:bg-gold-400 dark:text-navy-950 dark:hover:bg-gold-300; }
+  .eyebrow { @apply inline-flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.25em] text-accent; }
+  .eyebrow::before { content: ""; @apply h-px w-10 bg-gold-400; }
+  .card { @apply border border-line bg-surface transition-all duration-500 ease-luxe hover:-translate-y-1 hover:border-gold-400/50 hover:shadow-luxe; }
+  .gold-text { @apply bg-gradient-to-l from-gold-200 via-gold-400 to-gold-200 bg-clip-text text-transparent; background-size: 200% 100%; }
+  .field { @apply w-full rounded-none border border-line bg-surface px-4 py-3.5 text-foreground placeholder:text-subtle transition duration-300 focus:border-gold-400 focus:outline-none focus:ring-4 focus:ring-gold-400/15; }
+  .field[aria-invalid="true"] { @apply border-red-400 ring-4 ring-red-400/10; }
+  .label { @apply mb-2 block text-sm font-medium text-foreground/80; }
+  .prose-legal p { @apply mb-6 leading-[2.1] text-foreground/80; }
+  .prose-legal h2 { @apply mb-4 mt-12 border-s-2 border-gold-400 ps-4 text-2xl font-bold text-foreground md:text-3xl; }
+  .pattern-bg {
+    background-image: radial-gradient(circle at 1px 1px, rgba(220, 188, 98, 0.12) 1px, transparent 0);
+    background-size: 28px 28px;
+  }
+  .grain::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .06; mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  .img-luxe { transition: transform 1.4s cubic-bezier(.2,.7,.2,1), filter 1s; }
+  .group:hover .img-luxe, .group:focus-visible .img-luxe { transform: scale(1.06); }
+}
+
+/* Swiper theming */
+.swiper-pagination-bullet { background: rgb(var(--subtle)) !important; opacity: .5 !important; }
+.swiper-pagination-bullet-active { background: #cfa63f !important; opacity: 1 !important; width: 28px !important; border-radius: 0 !important; transition: width .4s; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
